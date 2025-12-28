@@ -1,0 +1,67 @@
+auth:
+  email: ""
+  password: ""
+  session_path: "session.json"
+  twofa_timeout: 120s
+
+search:
+  keywords:
+    - "Go Developer"
+    - "Senior Software Engineer"
+    - "Backend Developer"
+    - "Cloud Engineer"
+    - "DevOps Engineer"
+  locations:
+    - "San Francisco"
+    - "Remote"
+    - "New York"
+    - "United States"
+  companies:
+    - "Google"
+    - "Microsoft"
+    - "Amazon"
+    - "Meta"
+    - "Apple"
+  job_titles:
+    - "Senior"
+    - "Lead"
+    - "Principal"
+    - "Manager"
+    - "Director"
+  max_results: 50
+  max_pages: 3
+
+messaging:
+  daily_limit: 30
+  connection_template: "Hi {name}, I came across your profile and was impressed by your experience in {industry}. I'd love to connect and learn more about your work at {company}."
+  followup_template: "Hi {name}, thanks for connecting! I noticed you work on {topic}. Would love to hear about your experiences sometime."
+  templates:
+    technical: "Hi {name}, your experience with {technology} looks impressive. I'm working on similar projects and would love to connect and exchange ideas."
+    industry: "Hi {name}, I see we're both in the {industry} space. Would be great to connect and share insights about the industry trends."
+    alumni: "Hi {name}, I noticed we both attended {university}. Would be great to connect with a fellow alum!"
+  min_delay: 3s
+  max_delay: 12s
+
+behavior:
+  operating_hours:
+    - start: "09:00"
+      end: "17:00"
+    - start: "19:00"
+      end: "21:00"
+  think_time_min: 2s
+  think_time_max: 8s
+  action_delay_min: 3s
+  action_delay_max: 12s
+  break_duration_min: 15m
+  break_duration_max: 45m
+  scroll_speed_min: 100
+  scroll_speed_max: 400
+
+stealth:
+  browser_ws_endpoint: ""
+  enable_mouse_move: true
+  enable_typing: true
+  enable_scrolling: true
+
+storage:
+  path: "linkedin_automation.db"

@@ -1,0 +1,40 @@
+
+## File 19: `docker-compose.yml`
+version: '3.8'
+
+services:
+  linkedin-automation:
+    build: .
+    container_name: linkedin-automation
+    environment:
+      - LINKEDIN_EMAIL=${LINKEDIN_EMAIL}
+      - LINKEDIN_PASSWORD=${LINKEDIN_PASSWORD}
+      - DAILY_LIMIT=${DAILY_LIMIT:-30}
+      - MIN_DELAY=${MIN_DELAY:-3s}
+      - MAX_DELAY=${MAX_DELAY:-12s}
+      - STORAGE_PATH=/data/linkedin_automation.db
+      - SESSION_PATH=/data/session.json
+    volumes:
+      - ./data:/data
+      - ./config:/app/config
+    restart: unless-stopped
+    networks:
+      - automation-network
+
+  chrome-headless:
+    image: browserless/chrome:latest
+    container_name: chrome-headless
+    environment:
+      - CONNECTION_TIMEOUT=600000
+      - MAX_CONCURRENT_SESSIONS=10
+      - ENABLE_CORS=true
+      - TOKEN=${BROWSERLESS_TOKEN}
+    ports:
+      - "3000:3000"
+    networks:
+      - automation-network
+    restart: unless-stopped
+
+networks:
+  automation-network:
+    driver: bridge
